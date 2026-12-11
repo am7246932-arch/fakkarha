@@ -19,8 +19,14 @@ jobs:
       - name: Create Android platform
         run: flutter create --platforms=android .
 
+      - name: Remove generated template test
+        run: rm -rf test
+
       - name: Install dependencies
         run: flutter pub get
+
+      - name: Generate app icon
+        run: dart run flutter_launcher_icons
 
       - name: Analyze project
         run: flutter analyze --no-fatal-infos --no-fatal-warnings
